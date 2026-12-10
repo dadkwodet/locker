@@ -7,6 +7,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Init buildozer
+        run: |
+          pip install buildozer
+          buildozer init
+          sed -i 's/# (bool) Indicate if the application should be fullscreen or not/fullscreen = 1/' buildozer.spec
+          sed -i 's/title = My Application/title = Locker/' buildozer.spec
+
       - name: Build with Buildozer
         uses: ArtemSBulgakov/buildozer-action@v1
         with:
